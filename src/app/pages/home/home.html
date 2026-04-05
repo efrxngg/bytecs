@@ -1,0 +1,115 @@
+<!-- Hero Section -->
+<header class="relative bg-slate-900 pt-10 pb-10 px-6 overflow-hidden">
+  <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center relative z-10">
+    <div class="lg:w-1/2 space-y-8">
+      <h1 class="text-5xl lg:text-7xl font-extrabold leading-tight text-white">
+        Ingeniería <span class="text-red-600">Robusta</span> para Desafíos Complejos
+      </h1>
+      <p class="text-xl text-slate-400 max-w-xl leading-relaxed">
+        Transformamos arquitecturas legacy en ecosistemas de microservicios escalables. Donde el backend de Java se
+        encuentra con la reactividad de Angular.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <button
+          class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg shadow-red-600/20 active:scale-95">
+          Consultoría Técnica
+        </button>
+        <button
+          class="border border-slate-700 text-white hover:bg-slate-800 px-8 py-4 rounded-xl font-bold transition-all">
+          Explorar Soluciones
+        </button>
+      </div>
+    </div>
+
+    <div class="lg:w-1/2 mt-16 lg:mt-0 flex justify-center relative">
+      <div class="absolute inset-0 bg-red-600 rounded-full blur-[120px] opacity-10 animate-pulse"></div>
+      <div class="relative bg-slate-800/50 border border-slate-700 p-8 rounded-3xl backdrop-blur-xl shadow-2xl">
+        <pre class="text-sm md:text-base font-mono leading-relaxed"><span class="text-purple-400">public class</span> <span class="text-yellow-300">ModernArchitecture</span> &#123;
+<span class="text-blue-400">&#64;Inject</span>
+<span class="text-slate-300 text-opacity-50">// Inyectando Escalabilidad</span>
+<span class="text-purple-400">private</span> <span class="text-cyan-400">Microservices</span> core;
+
+<span class="text-purple-400">public void</span> <span class="text-yellow-300">deploy</span>() &#123;
+<span class="text-cyan-400">Angular</span>.bootstrap(<span class="text-red-400">"Signals"</span>);
+&#125;
+&#125;</pre>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Infinite Logo Carousel -->
+<section class="py-12 bg-white border-b border-slate-100">
+  <div class="max-w-7xl mx-auto px-6 mb-8 text-center">
+    <p class="text-xs font-bold text-slate-400 uppercase tracking-[0.2em]">Confían en nuestra arquitectura</p>
+  </div>
+
+  <div class="logo-slider">
+    <div class="logo-track">
+      @for (logo of clientLogos(); track $index) {
+      <div class="logo-item group">
+        <span
+          class="text-2xl font-black text-slate-300 group-hover:text-red-600 transition-colors uppercase italic">{{
+          logo }}</span>
+      </div>
+      }
+      @for (logo of clientLogos(); track $index + 'dup') {
+      <div class="logo-item group">
+        <span
+          class="text-2xl font-black text-slate-300 group-hover:text-red-600 transition-colors uppercase italic">{{
+          logo }}</span>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Servicios Grid -->
+<section class="py-24 max-w-7xl mx-auto px-6">
+  <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+    <div class="max-w-2xl">
+      <h2 class="text-4xl font-bold text-slate-900 mb-4">Nuestros Pilares de Ingeniería</h2>
+      <p class="text-slate-600 text-lg">No solo escribimos código, diseñamos sistemas que soportan el crecimiento de
+        tu negocio bajo estándares empresariales.</p>
+    </div>
+    <a href="#" class="text-red-600 font-bold flex items-center gap-2 group">
+      Ver todos los servicios
+      <span class="group-hover:translate-x-1 transition-transform">→</span>
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    @for (service of services(); track service.title) {
+    <div
+      class="group p-10 bg-slate-50 border border-transparent hover:border-red-100 hover:bg-white hover:shadow-2xl hover:shadow-red-900/5 rounded-[2rem] transition-all duration-300">
+      <div
+        class="w-14 h-14 bg-white shadow-sm border border-slate-100 text-red-600 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+        </svg>
+      </div>
+      <h3 class="text-2xl font-bold mb-4 text-slate-800">{{ service.title }}</h3>
+      <p class="text-slate-600 leading-relaxed">{{ service.desc }}</p>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section id="contacto" class="mx-6 mb-24">
+  <div
+    class="max-w-7xl mx-auto bg-red-600 rounded-[3rem] p-12 lg:p-20 text-center text-white relative overflow-hidden shadow-2xl shadow-red-600/30">
+    <div class="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl">
+    </div>
+    <h2 class="text-4xl lg:text-6xl font-bold mb-8 relative z-10 italic">¿Listo para modernizar tu stack?</h2>
+    <p class="text-xl text-red-100 mb-12 max-w-2xl mx-auto relative z-10">
+      Agenda una auditoría técnica gratuita de tu arquitectura actual y descubre cómo podemos optimizar tus procesos.
+    </p>
+    <a
+      routerLink="/contacto"
+      class="inline-block bg-white text-red-600 px-10 py-5 rounded-2xl font-bold text-lg hover:bg-slate-100 transition-all shadow-xl active:scale-95 relative z-10">
+      Hablemos de Ingeniería
+    </a>
+  </div>
+</section>
