@@ -1,0 +1,77 @@
+<!-- Hero -->
+<header class="relative bg-slate-900 pt-16 pb-20 px-6 overflow-hidden">
+    <div class="absolute inset-0 bg-red-600/5"></div>
+    <div class="max-w-7xl mx-auto relative z-10 text-center lg:text-left">
+        <p class="text-red-500 text-sm font-bold tracking-wider uppercase mb-4">Nuestro Trabajo</p>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
+            Casos de <span class="text-red-600">éxito</span>
+        </h1>
+        <p class="text-xl text-slate-400 max-w-3xl mx-auto lg:mx-0 leading-relaxed">
+            Sistemas que procesan millones de transacciones. Diseños arquitectónicos que priorizan seguridad y
+            escalabilidad bajo estándares empresariales.
+        </p>
+    </div>
+</header>
+
+<!-- Projects Grid -->
+<section class="py-20 max-w-7xl mx-auto px-6 bg-white">
+    <div class="mb-14 text-center">
+        <h2 class="text-3xl font-bold text-slate-900 mb-4">Portafolio Destacado</h2>
+        <p class="text-slate-600 text-lg max-w-2xl mx-auto">
+            Soluciones implementadas donde la alta exigencia técnica es el mínimo requerido.
+        </p>
+    </div>
+
+    <!-- Using CSS Grid & Media Queries here -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        @for (project of projects(); track project.title) {
+        <article
+            class="group flex flex-col p-8 bg-slate-50 border border-transparent hover:border-red-100 hover:bg-white hover:shadow-2xl hover:shadow-red-900/5 rounded-3xl transition-all duration-300">
+
+            <header class="mb-6 flex-1">
+                <div
+                    class="w-14 h-14 bg-white shadow-sm border border-slate-100 text-red-600 rounded-2xl flex items-center justify-center mb-8 group-hover:-translate-y-1 transition-transform">
+                    <!-- Graphic Icon SVG -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 text-slate-800">{{ project.title }}</h3>
+                <p class="text-slate-600 leading-relaxed">{{ project.desc }}</p>
+            </header>
+
+            <footer>
+                <!-- Using Flexbox to organize tags -->
+                <div class="flex flex-wrap gap-2 pt-6 border-t border-slate-200">
+                    @for (tech of project.techStack; track tech) {
+                    <span
+                        class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700">
+                        {{ tech }}
+                    </span>
+                    }
+                </div>
+            </footer>
+        </article>
+        }
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="max-w-7xl mx-auto px-6 mb-24">
+    <div class="bg-red-600 rounded-[3rem] p-12 lg:p-20 text-center text-white shadow-2xl relative overflow-hidden">
+        <!-- Gradient / Graphic blur element -->
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-white/20 blur-3xl rounded-full pointer-events-none"></div>
+        <div class="relative z-10">
+            <h2 class="text-4xl lg:text-5xl font-bold mb-6 italic">¿Tienes un reto técnico similar?</h2>
+            <p class="text-xl text-red-100 mb-10 max-w-xl mx-auto">
+                Nuestro equipo está listo para aportar su experiencia en tu siguiente diseño arquitectónico.
+            </p>
+            <a routerLink="/contacto"
+                class="inline-block bg-white text-red-600 px-10 py-5 rounded-2xl font-bold text-lg hover:bg-slate-100 transition-all shadow-xl active:scale-95">
+                Contáctanos
+            </a>
+        </div>
+    </div>
+</section>
