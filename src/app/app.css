@@ -1,0 +1,56 @@
+:host {
+    display: block;
+  }
+
+  /* Animación del Carrusel de Logos */
+  .logo-slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 20px 0;
+  }
+
+  .logo-slider::before,
+  .logo-slider::after {
+    content: "";
+    height: 100%;
+    position: absolute;
+    width: 150px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .logo-slider::before {
+    left: 0;
+    top: 0;
+    background: linear-gradient(to right, white 0%, transparent 100%);
+  }
+
+  .logo-slider::after {
+    right: 0;
+    top: 0;
+    background: linear-gradient(to left, white 0%, transparent 100%);
+  }
+
+  .logo-track {
+    display: flex;
+    width: calc(250px * 14); /* Ajustado según cantidad de logos */
+    animation: scroll 30s linear infinite;
+  }
+
+  .logo-item {
+    width: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-250px * 7)); }
+  }
+
+  .logo-track:hover {
+    animation-play-state: paused;
+  }
